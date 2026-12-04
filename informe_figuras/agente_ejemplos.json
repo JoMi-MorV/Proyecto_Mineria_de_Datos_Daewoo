@@ -1,0 +1,26 @@
+[
+ {
+  "pregunta": "¿Cómo está la planta a las 2018-10-02 09:45?",
+  "respuesta": "A las 2018-10-02 09:45:00: 52.06 kWh, carga Medium_Load, FP inductivo 86.05%, día Weekday."
+ },
+ {
+  "pregunta": "Son las 2018-10-02 09:45. ¿Hay riesgo de pico de carga en la próxima hora?",
+  "respuesta": "[ALERTA] Posible subida a carga máxima en 1 h (prob. 100%). Revisar programación de hornos y demanda contratada."
+ },
+ {
+  "pregunta": "Son las 2018-10-02 09:45. ¿Cuánto consumirá la planta dentro de 4 horas?",
+  "respuesta": "Consumo esperado a las 13:45 (en 4 h): 54.42 kWh en ese intervalo de 15 min."
+ },
+ {
+  "pregunta": "Son las 2018-10-02 09:45. ¿Qué carga habrá dentro de 24 horas?",
+  "respuesta": "Carga esperada a las 09:45 (en 24 h): Medium_Load (probabilidades {'Light_Load': 0.007, 'Maximum_Load': 0.005, 'Medium_Load': 0.988})."
+ },
+ {
+  "pregunta": "Son las 2018-11-11 03:00 (domingo). ¿Hay riesgo de pico de carga en la próxima hora?",
+  "respuesta": "[NORMAL] Sin riesgo relevante de carga máxima en 1 h (prob. 0%)."
+ },
+ {
+  "pregunta": "Son las 2018-10-10 13:00. ¿Hay riesgo de pico de carga en la próxima hora?",
+  "respuesta": "[ALERTA] Posible subida a carga máxima en 1 h (prob. 99%). Revisar programación de hornos y demanda contratada."
+ }
+]

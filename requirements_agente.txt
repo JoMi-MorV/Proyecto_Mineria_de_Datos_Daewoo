@@ -1,0 +1,4 @@
+langchain>=0.3
+langgraph>=0.2
+langchain-ollama>=0.2
+gradio>=4.0   # solo para demo/app_web.py (opcional)
