@@ -1,4 +1,5 @@
 """Figuras de K-Means, correlaciones y PCA para el informe."""
+import sys
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -7,11 +8,12 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
-from clustering.preparacion import cargar_dataset_limpio, preparar_clasificacion
-from clustering import jerarquico, kmeans
-from analisis_datos import factorial
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # src/
+from clustering.preparacion import cargar_dataset_limpio, preparar_clasificacion  # noqa: E402
+from clustering import jerarquico  # noqa: E402  (agrupación jerárquica de la Tarea 3)
+from . import factorial, kmeans  # noqa: E402
 
-OUT = Path(__file__).resolve().parents[2] / "informe_figuras"
+OUT = Path(__file__).resolve().parents[3] / "informe_figuras"
 COLS = ["Usage_kWh", "Lagging_Current_Reactive.Power_kVarh", "Leading_Current_Reactive_Power_kVarh",
         "Lagging_Current_Power_Factor", "Leading_Current_Power_Factor", "NSM"]
 CORTO = ["Usage_kWh", "kVarh_lag", "kVarh_lead", "FP_lag", "FP_lead", "NSM"]
@@ -76,6 +78,15 @@ def main():
     var = m.explained_variance_ratio_
     pd.DataFrame({"KMO": [kmo], "Bartlett_chi2": [chi2], "gl": [gl], "p": [p]}).to_csv(OUT / "pca_kmo_bartlett.csv", index=False)
     cargas.round(3).to_csv(OUT / "pca_cargas.csv"); pd.Series(var, name="var_explicada").to_csv(OUT / "pca_varianza.csv")
+    # --- Niveles adicionales del análisis factorial (determinante, autovalores, comunalidades, varimax)
+    pd.DataFrame({"determinante": [factorial.determinante(dd)], "KMO": [kmo],
+                  "criterio_KMO": ["aceptable (>= 0,5)" if kmo >= 0.5 else "inaceptable (< 0,5)"]}
+                 ).to_csv(OUT / "pca_determinante.csv", index=False)
+    pd.Series(factorial.autovalores(dd), index=[f"PC{i+1}" for i in range(6)], name="autovalor"
+              ).round(3).to_csv(OUT / "pca_autovalores.csv")
+    pd.DataFrame({"2 componentes": factorial.comunalidades(cargas, 2),
+                  "3 componentes": factorial.comunalidades(cargas, 3)}).round(3).to_csv(OUT / "pca_comunalidades.csv")
+    factorial.varimax(cargas.iloc[:, :3]).round(3).to_csv(OUT / "pca_cargas_varimax.csv")
     fig, ax = plt.subplots(1, 2, figsize=(10, 4))
     ax[0].bar(range(1, 7), var * 100, color=AZ); ax[0].plot(range(1, 7), np.cumsum(var) * 100, marker="o", color=NA)
     for i, v in enumerate(np.cumsum(var) * 100): ax[0].text(i + 1, v + 2, f"{v:.0f}%", ha="center", fontsize=8)

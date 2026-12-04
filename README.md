@@ -16,29 +16,22 @@ Proyecto_Mineria_de_Datos_Daewoo/
 │   ├── Tarea_3_MD.ipynb                     # Aplicación de clustering
 │   ├── Tarea_4_MD.ipynb                     # Árboles de decisión, Random Forest y AdaBoost
 │   ├── Tarea_5_MD.ipynb                     # SVM y métodos de validación
-│   └── Tarea_Final_MD.ipynb                 # Regresión, K-Means, PCA y agente de alertas
+│   └── Tarea_Final_MD.ipynb                 # Proyecto final: regresión, K-Means, análisis factorial y agente
 ├── informe_figuras/                         # Figuras (PNG) y tablas (CSV) generadas para el informe
 ├── demo/
 │   ├── demo_agente.py                       # Chat por consola con el agente (reglas u Ollama)
 │   └── app_web.py                           # Interfaz web opcional del agente (Gradio)
 ├── src/
-│   ├── agente/
-│   │   ├── __init__.py
-│   │   ├── herramientas.py                   # Herramientas que envuelven los modelos (1, 4 y 24 h)
-│   │   └── agente.py                         # Agente de reglas y agente LangChain
 │   ├── analisis_datos/
 │   │   ├── __init__.py
 │   │   ├── categoricas.py                   # Frecuencias de variables categóricas
 │   │   ├── estadistico.py                   # Estadísticos descriptivos
-│   │   ├── factorial.py                     # PCA, KMO y prueba de Bartlett
-│   │   ├── figuras_kmeans_pca.py            # Figuras de K-Means, correlaciones y PCA
 │   │   ├── graficos.py                      # Gráficos exploratorios
 │   │   ├── ingesta.py                       # Localización de la raíz y carga de datos
 │   │   └── outliers.py                      # Detección, auditoría e imputación de atípicos
 │   ├── clustering/
 │   │   ├── __init__.py
 │   │   ├── jerarquico.py                    # Clustering jerárquico
-│   │   ├── kmeans.py                        # K-Means: codo, silueta y comparación con Ward
 │   │   ├── knn.py                            # Modelos KNN y métricas
 │   │   └── preparacion.py                    # Preparación de datos para clustering y regresión
 │   ├── modelos_aprendizaje/
@@ -50,10 +43,18 @@ Proyecto_Mineria_de_Datos_Daewoo/
 │   │   ├── pronostico.py                     # Funciones de pronóstico
 │   │   ├── random_forest.py                  # Modelo Random Forest
 │   │   └── redes_bayesianas.py               # Modelos de redes bayesianas
-│   ├── regresion/
+│   ├── proyecto_final/                      # Código exclusivo del proyecto final (no lo usan las tareas)
 │   │   ├── __init__.py
-│   │   ├── experimento.py                    # Regresión de Usage_kWh con líneas base y métricas
-│   │   └── figuras.py                        # Figuras de la regresión
+│   │   ├── analisis/
+│   │   │   ├── factorial.py                 # Determinante, Bartlett, KMO, PCA, comunalidades y varimax
+│   │   │   ├── kmeans.py                    # K-Means: codo, silueta y comparación con Ward
+│   │   │   └── figuras_kmeans_pca.py        # Figuras 1 a 3 y tablas de K-Means, correlaciones y PCA
+│   │   ├── regresion/
+│   │   │   ├── experimento.py               # Regresión de Usage_kWh con líneas base y métricas
+│   │   │   └── figuras.py                   # Figuras 4 a 7 de la regresión
+│   │   └── agente/
+│   │       ├── herramientas.py              # Herramientas que envuelven los modelos (1, 4 y 24 h)
+│   │       └── agente.py                    # Agente de reglas y agente LangChain
 │   └── SVM_CV/
 │       ├── __init__.py
 │       ├── datos.py                          # Preparación y carga de datos
@@ -68,7 +69,20 @@ Proyecto_Mineria_de_Datos_Daewoo/
 └── requirements_agente.txt                   # Dependencias adicionales del agente (LangChain, Ollama, Gradio)
 ```
 
-Los notebooks utilizan los datos de `data/`; el dataset procesado se encuentra en `data/clean/Steel_industry_clean.csv`. Las carpetas del entorno virtual (`venv/`) y los checkpoints de Jupyter son locales y no forman parte del código fuente del proyecto.
+Los cuadernos `Tarea_2` a `Tarea_5` usan los módulos de `clustering/`, `modelos_aprendizaje/`, `SVM_CV/` y `analisis_datos/`; el cuaderno final usa además `src/proyecto_final/`. Los notebooks utilizan los datos de `data/`; el dataset procesado se encuentra en `data/clean/Steel_industry_clean.csv`. Las carpetas del entorno virtual (`venv/`) y los checkpoints de Jupyter son locales y no forman parte del código fuente del proyecto.
+
+# Herramientas usadas
+
+| Herramienta | Para qué se usa | Dónde |
+| --- | --- | --- |
+| Python y Jupyter Lab | Todo el desarrollo y los cuadernos | `notebooks/` |
+| pandas y NumPy | Carga, limpieza y transformación de los datos | `src/analisis_datos/`, `src/clustering/preparacion.py` |
+| scikit-learn | Modelos, escalamiento, validación cruzada, PCA, K-Means | `src/` completo |
+| SciPy | Prueba de Bartlett y pruebas estadísticas | `src/proyecto_final/analisis/factorial.py` |
+| Matplotlib y Seaborn | Figuras del informe | `src/proyecto_final/*/figuras*.py`, `src/analisis_datos/graficos.py` |
+| LangChain y LangGraph | Agente que elige entre las cuatro herramientas | `src/proyecto_final/agente/agente.py` |
+| Ollama (Llama 3.1, Llama 3.2) | Modelo de lenguaje local para el agente | `demo/demo_agente.py` |
+| Gradio | Interfaz web opcional del agente | `demo/app_web.py` |
 
 # Instalación
 
@@ -127,7 +141,7 @@ En Windows y macOS, Ollama se descarga como instalador desde https://ollama.com.
 jupyter lab
 ```
 
-`notebooks/Tarea_Final_MD.ipynb` ejecuta la regresión de `Usage_kWh`, K-Means, las correlaciones y el PCA, y deja el agente listo para probar. Para correrlo completo: *Run → Run All Cells* (tarda unos 2 minutos). Las figuras y tablas se guardan en `informe_figuras/`.
+`notebooks/Tarea_Final_MD.ipynb` ejecuta la regresión de `Usage_kWh`, K-Means, las correlaciones y el análisis factorial (determinante, Bartlett, KMO, PCA, comunalidades y varimax), y deja el agente listo para probar. Para correrlo completo: *Run → Run All Cells* (tarda unos 2 minutos). Las figuras y tablas se guardan en `informe_figuras/`.
 
 ## Agente de alertas
 

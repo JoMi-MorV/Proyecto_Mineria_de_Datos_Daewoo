@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from agente import AgenteReglas, SistemaEnergia, crear_agente_langchain  # noqa: E402
+from proyecto_final.agente import AgenteReglas, SistemaEnergia, crear_agente_langchain  # noqa: E402
 
 EJEMPLOS = [
     "¿Cómo está la planta a las 2018-10-02 09:45?",

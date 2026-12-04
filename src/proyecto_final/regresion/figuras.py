@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-OUT = Path(__file__).resolve().parents[2] / "informe_figuras"
+OUT = Path(__file__).resolve().parents[3] / "informe_figuras"
 COL = {"Persistencia": "#8a8a8a", "Estacional 24 h": "#bdbdbd", "Ridge": "#e69f00",
        "Lasso": "#f0c36b", "KNN": "#009e73", "SVR (RBF)": "#cc79a7", "Random Forest": "#0072b2"}
 HNOM = {1: "15 min", 4: "1 h", 16: "4 h", 96: "24 h"}

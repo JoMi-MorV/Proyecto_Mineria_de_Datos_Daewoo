@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # src/
 from clustering.preparacion import USAGE, cargar_dataset_limpio, preparar_regresion  # noqa: E402
 from modelos_aprendizaje import pronostico as pr  # noqa: E402
 

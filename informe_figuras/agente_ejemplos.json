@@ -5,7 +5,7 @@
  },
  {
   "pregunta": "Son las 2018-10-02 09:45. ¿Hay riesgo de pico de carga en la próxima hora?",
-  "respuesta": "[ALERTA] Posible subida a carga máxima en 1 h (prob. 100%). Revisar programación de hornos y demanda contratada."
+  "respuesta": "[ALERTA] Posible subida a carga máxima en 1 h (prob. 100%). Acciones sugeridas: (1) Margen corto (1 h): diferir ahora los arranques de hornos y equipos de alta carga que aún no parten. (2) Posponer las tareas no críticas hasta que pase el pico. (3) La hora objetivo cae entre las 10 y las 19 h, franja donde se concentra históricamente la carga máxima."
  },
  {
   "pregunta": "Son las 2018-10-02 09:45. ¿Cuánto consumirá la planta dentro de 4 horas?",
@@ -21,6 +21,6 @@
  },
  {
   "pregunta": "Son las 2018-10-10 13:00. ¿Hay riesgo de pico de carga en la próxima hora?",
-  "respuesta": "[ALERTA] Posible subida a carga máxima en 1 h (prob. 99%). Revisar programación de hornos y demanda contratada."
+  "respuesta": "[ALERTA] Posible subida a carga máxima en 1 h (prob. 99%). Acciones sugeridas: (1) Margen corto (1 h): diferir ahora los arranques de hornos y equipos de alta carga que aún no parten. (2) Posponer las tareas no críticas hasta que pase el pico. (3) La hora objetivo cae entre las 10 y las 19 h, franja donde se concentra históricamente la carga máxima."
  }
 ]
