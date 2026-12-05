@@ -48,10 +48,12 @@ Proyecto_Mineria_de_Datos_Daewoo/
 │   │   ├── analisis/
 │   │   │   ├── factorial.py                 # Determinante, Bartlett, KMO, PCA, comunalidades y varimax
 │   │   │   ├── kmeans.py                    # K-Means: codo, silueta y comparación con Ward
-│   │   │   └── figuras_kmeans_pca.py        # Figuras 1 a 3 y tablas de K-Means, correlaciones y PCA
+│   │   │   ├── figuras_kmeans_pca.py        # Figuras 1, 2 y 4 y tablas de K-Means, correlaciones y PCA
+│   │   │   ├── figuras_perfiles.py          # Figuras 3 y 5: cargas varimax y perfiles de K-Means (desde los CSV)
+│   │   │   └── resultados_clasificacion.py  # CSV de las Tablas 6, 7 y 8 (modelos, ablación, kernels SVM)
 │   │   ├── regresion/
 │   │   │   ├── experimento.py               # Regresión de Usage_kWh con líneas base y métricas
-│   │   │   └── figuras.py                   # Figuras 4 a 7 de la regresión
+│   │   │   └── figuras.py                   # Figuras 6 a 9 de la regresión y CSV de MAPE por tramo
 │   │   └── agente/
 │   │       ├── herramientas.py              # Herramientas que envuelven los modelos (1, 4 y 24 h)
 │   │       └── agente.py                    # Agente de reglas y agente LangChain

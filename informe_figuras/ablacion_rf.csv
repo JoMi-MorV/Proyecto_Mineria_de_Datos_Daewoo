@@ -1,0 +1,5 @@
+Variables,N_variables,Accuracy_test,F1_macro_test,Recall_Maximum_Load,Precision_Maximum_Load,Acierto_cambios,Recall_subidas_Max
+Solo calendario del destino,3,0.722147,0.674125,0.567982,0.474794,0.805941,0.512438
+Calendario + mediciones eléctricas,7,0.7851,0.720162,0.577303,0.5625,0.803465,0.526119
+Calendario + consumo previo,9,0.951653,0.931816,0.871711,0.894766,0.9,0.753731
+Todas las variables,13,0.950974,0.931034,0.874452,0.890564,0.898515,0.751244

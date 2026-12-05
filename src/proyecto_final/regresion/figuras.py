@@ -77,6 +77,7 @@ def fig_mape_completa(df, p, h=4):
     ax[1].set_title(f"MAPE del Random Forest ({HNOM[h]}) según nivel real de consumo", fontsize=10)
     ax[1].set_xlabel("Consumo real (kWh)"); ax[1].set_ylabel("MAPE %"); ax[1].set_ylim(0, mape.max() * 1.25)
     fig.tight_layout(); fig.savefig(OUT / "fig_regresion_problema_mape.png"); plt.close(fig)
+    pd.DataFrame({"MAPE_pct": mape, "n": n}).rename_axis("tramo_kWh").round(2).to_csv(OUT / "mape_por_tramo.csv")
     return mape, n
 
 

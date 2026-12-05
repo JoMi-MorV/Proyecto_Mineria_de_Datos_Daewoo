@@ -101,6 +101,8 @@ def main():
     ax[1].set_title("Círculo de correlaciones", fontsize=10)
     fig.tight_layout(); fig.savefig(OUT / "fig_pca.png"); plt.close(fig)
     print(pd.read_csv(OUT / "kmeans_vs_ward.csv")); print(perfil); print(cruce)
+    from . import figuras_perfiles  # figuras de perfiles K-Means y cargas varimax (a partir de los CSV)
+    figuras_perfiles.fig_kmeans_perfiles(); figuras_perfiles.fig_pca_varimax()
 
 
 if __name__ == "__main__":

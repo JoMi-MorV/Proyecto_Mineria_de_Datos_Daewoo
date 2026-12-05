@@ -1,0 +1,4 @@
+Kernel,F1_CV_estratificada,F1_CV_estratificada_desv,F1_CV_temporal,F1_CV_temporal_desv,F1_prueba,AUC_prueba,Recall_prueba,Precision_prueba
+lineal,0.787138,0.006607,0.782332,0.100832,0.680057,0.897931,0.779605,0.603053
+polinomial,0.852728,0.009614,0.794746,0.154216,0.720972,0.922088,0.764254,0.68233
+rbf,0.827778,0.004699,0.794405,0.144118,0.702755,0.905879,0.790022,0.63285
